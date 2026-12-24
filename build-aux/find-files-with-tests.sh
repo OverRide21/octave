@@ -40,7 +40,6 @@ if [ $# -lt 2 ]; then
 fi
 
 GREP=${GREP:-grep}
-SED=${SED:-sed}
 
 srcdir="$1"
 if [ "$1" ]; then
@@ -57,7 +56,7 @@ do
     continue
   fi
 
-  if $GREP -q '^%!' $file ; then
-    echo "$file" | $SED "s,\\$srcdir/,,"
+  if $GREP -q '^%!' "$file" ; then
+    printf '%s\n' "${file#"$srcdir"/}"
   fi
 done

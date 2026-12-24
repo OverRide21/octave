@@ -40,7 +40,6 @@ if [ $# -lt 2 ]; then
 fi
 
 EGREP=${EGREP:-egrep}
-SED=${SED:-sed}
 
 ## Some stupid egreps don't like empty elements in alternation patterns,
 ## so we have to repeat ourselves because some stupid egreps don't like
@@ -63,7 +62,7 @@ do
     continue
   fi
 
-  if $EGREP -q "$DEFUN_PATTERN" $file ; then
-    echo "$file" | $SED "s,\\$srcdir/,,"
+  if $EGREP -q "$DEFUN_PATTERN" "$file" ; then
+    printf '%s\n' "${file#"$srcdir"/}"
   fi
 done
